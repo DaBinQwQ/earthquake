@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>实时地震监测平台 (EEW Map)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/assets/index-DISjiA6V.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BdXTFHiy.css">
+  </head>
+  <body>
+    <div id="map"></div>
+    
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h2>近期地震 (History)</h2>
+      </div>
+      <div id="history-list" class="history-list">
+        <div class="loading">加载中...</div>
+      </div>
+    </div>
+
+    <div id="alert-container" class="alert-container" style="display: none;">
+    </div>
+
+    <div id="countdown-container" class="countdown-container" style="display: none;">
+    </div>
+
+    <div class="map-controls">
+      <button id="zoom-in-btn" class="control-btn" title="放大">+</button>
+      <button id="zoom-out-btn" class="control-btn" title="缩小">-</button>
+      <button id="settings-btn" class="control-btn" title="设置">⚙️</button>
+    </div>
+
+    <div id="settings-modal" class="settings-modal" style="display: none;">
+      <div class="settings-header">
+        <h2>系统设置</h2>
+        <button id="close-settings-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="settings-content">
+        <label class="setting-item">
+          <input type="checkbox" id="setting-use-loc">
+          允许获取并显示客户端位置
+        </label>
+        <div style="font-size: 0.8rem; color: #888; margin-left: 24px; margin-bottom: 10px;">
+          *如果定位有误，您可以直接在地图上拖动 📍 图标来校准位置
+        </div>
+        <label class="setting-item">
+          <input type="checkbox" id="setting-show-countdown">
+          开启地震波倒计时与烈度预估
+        </label>
+      </div>
+    </div>
+
+    <div id="right-panel" class="right-panel" style="transform: translateX(120%);">
+      <div class="right-panel-header">
+        <h2>地震详细信息 (Details)</h2>
+        <button id="close-panel-btn" class="close-btn">&times;</button>
+      </div>
+      <div id="right-panel-content" class="right-panel-content">
+        <!-- Details injected here -->
+      </div>
+    </div>
+
+  </body>
+</html>
