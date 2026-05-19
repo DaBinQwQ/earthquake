@@ -23,33 +23,7 @@ npm run build
 
 本项目是一个**纯前端静态网页 (Static SPA)**。打包后只需要将 `dist` 目录下的所有文件放置在任何能够提供静态 Web 托管服务的环境中即可，无需配置后端或数据库。
 
-### 方式一：使用 1Panel 面板进行部署 (推荐)
-
-如果您在服务器上安装了 [1Panel 面板](https://1panel.cn/)，部署静态网站非常简单。
-
-1. **编译项目**：
-   在本地执行 `npm run build`，将项目打包。你会得到一个包含 `index.html` 和 `assets` 文件夹的 `dist` 目录。
-   将 `dist` 目录打包成一个压缩包（如 `dist.zip`）。
-
-2. **创建网站**：
-   - 登录你的 1Panel 面板。
-   - 在左侧菜单中点击 **“网站”** -> **“创建网站”**。
-   - 运行环境选择 **“静态网站”** 或 **“OpenResty”**。
-   - 填写你的**主域名**或服务器 IP 端口。
-   - 确认创建。
-
-3. **上传代码**：
-   - 在创建好的网站列表中，点击对应网站的 **“网站目录”**。
-   - 进入 `index` 目录（清空里面的默认文件）。
-   - 点击 **“上传”**，将你刚刚打包的 `dist.zip` 上传并解压。
-   - 确保解压后 `index.html` 直接位于根目录下。
-
-4. **开启 HTTPS (强烈建议)**：
-   由于本系统需要调用浏览器的 Geolocation API 进行精确的地理位置获取，现代浏览器（如 Chrome, Safari）**强制要求网站必须在 HTTPS 环境下**才能弹窗请求定位权限。
-   - 回到 1Panel 网站列表，点击网站的 **“HTTPS”** 选项。
-   - 选择启用 HTTPS，并可以一键申请 Let's Encrypt 免费证书。
-
-### 方式二：传统 Nginx 部署
+### 方式一：传统 Nginx 部署
 
 如果你有一台普通的 Linux 服务器并安装了 Nginx：
 
@@ -72,7 +46,7 @@ server {
 ```
 3. 重启 Nginx: `systemctl restart nginx`。
 
-### 方式三：使用 Serverless 平台 (Vercel / Netlify / Cloudflare Pages)
+### 方式二：使用 Serverless 平台 (Vercel / Netlify / Cloudflare Pages)
 
 这是最简单、最免费的面向公网展示的方式，自带免费的全球 CDN 和 HTTPS 证书。
 
